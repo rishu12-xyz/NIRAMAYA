@@ -1,0 +1,64 @@
+{
+    "name": "NIRAMAYA",
+    "short_name": "NIRAMAYA",
+    "description": "AI Healthcare Assistant for early detection of anemia and child malnutrition",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0F172A",
+    "theme_color": "#10B981",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2310B981' width='100' height='100' rx='20'/><path fill='none' stroke='white' stroke-width='6' d='M80 50H65L55 75 45 25 35 50H20'/></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2310B981' width='100' height='100' rx='20'/><path fill='none' stroke='white' stroke-width='6' d='M80 50H65L55 75 45 25 35 50H20'/></svg>",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "maskable"
+        },
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2310B981' width='100' height='100' rx='20'/><path fill='none' stroke='white' stroke-width='6' d='M80 50H65L55 75 45 25 35 50H20'/></svg>",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ],
+    "categories": [
+        "health",
+        "medical",
+        "utilities"
+    ],
+    "lang": "en",
+    "dir": "ltr",
+    "screenshots": [],
+    "shortcuts": [
+        {
+            "name": "Anemia Check",
+            "short_name": "Anemia",
+            "description": "Start anemia screening",
+            "url": "/?action=anemia",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle fill='%2310B981' cx='50' cy='50' r='45'/><circle fill='white' cx='50' cy='50' r='15'/></svg>",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "Growth Check",
+            "short_name": "Growth",
+            "description": "Start growth assessment",
+            "url": "/?action=growth",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle fill='%233B82F6' cx='50' cy='50' r='45'/><path fill='white' d='M50 25a15 15 0 110 30 15 15 0 010-30z'/></svg>",
+                    "sizes": "96x96"
+                }
+            ]
+        }
+    ]
+}

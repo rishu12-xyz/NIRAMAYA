@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NIRAMAYA - AI Healthcare Assistant</title>
+    <meta name="description"
+        content="NIRAMAYA: AI-powered healthcare screening for anemia and child malnutrition detection using smartphone cameras">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2310B981' width='100' height='100' rx='20'/><path fill='none' stroke='white' stroke-width='6' d='M80 50H65L55 75 45 25 35 50H20'/></svg>">
+</head>
+
+<body>
+    <div id="app" class="app-container">
+
+        <!-- Header -->
+        <header class="app-header" id="appHeader">
+            <div class="header-left">
+                <button class="back-btn hidden" id="backBtn" aria-label="Go back">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <span class="logo-text">NIRAMAYA</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="offline-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" />
+                    </svg>
+                    <span data-i18n="offline">Offline Ready</span>
+                </div>
+                <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+                    <span id="langLabel">EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Screen: Home Dashboard -->
+        <main class="screen active" id="screenHome">
+            <div class="screen-content">
+                <section class="welcome-section">
+                    <div class="welcome-text">
+                        <span class="greeting" data-i18n="greeting">Good Evening,</span>
+                        <h1 class="user-name">ASHA Worker</h1>
+                    </div>
+                    <div class="user-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </div>
+                </section>
+
+                <section class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981"
+                                stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="todayCount">12</span>
+                            <span class="stat-label" data-i18n="todayScreenings">Today's Screenings</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.2);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B"
+                                stroke-width="2">
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                <line x1="12" y1="9" x2="12" y2="13" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="alertCount">3</span>
+                            <span class="stat-label" data-i18n="needsAttention">Need Attention</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title" data-i18n="quickCheck">Quick Health Check</h2>
+                    <div class="action-cards">
+                        <button class="action-card action-anemia" id="btnAnemiaCheck">
+                            <div class="action-icon-wrapper">
+                                <div class="action-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </div>
+                                <div class="action-pulse"></div>
+                            </div>
+                            <div class="action-info">
+                                <span class="action-title" data-i18n="anemiaCheck">Anemia Check</span>
+                                <span class="action-desc" data-i18n="anemiaDesc">Eye scan analysis</span>
+                            </div>
+                            <svg class="action-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <button class="action-card action-growth" id="btnGrowthCheck">
+                            <div class="action-icon-wrapper">
+                                <div class="action-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                        <circle cx="9" cy="7" r="4" />
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                    </svg>
+                                </div>
+                                <div class="action-pulse"></div>
+                            </div>
+                            <div class="action-info">
+                                <span class="action-title" data-i18n="growthCheck">Growth Check</span>
+                                <span class="action-desc" data-i18n="growthDesc">Child malnutrition</span>
+                            </div>
+                            <svg class="action-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title" data-i18n="recentScreenings">Recent Screenings</h2>
+                        <button class="view-all-btn" data-i18n="viewAll">View All</button>
+                    </div>
+                    <div class="screening-list" id="recentScreenings"></div>
+                </section>
+            </div>
+
+            <nav class="bottom-nav">
+                <button class="nav-item active" data-screen="home">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    <span data-i18n="home">Home</span>
+                </button>
+                <button class="nav-item" data-screen="camera">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                        <circle cx="12" cy="13" r="3" />
+                    </svg>
+                    <span data-i18n="scan">Scan</span>
+                </button>
+                <button class="nav-item" data-screen="gamification">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                        <path d="M4 22h16" />
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                    </svg>
+                    <span data-i18n="rewards">Rewards</span>
+                </button>
+            </nav>
+        </main>
+
+        <!-- Screen: Camera -->
+        <main class="screen" id="screenCamera">
+            <div class="camera-container">
+                <video id="cameraFeed" autoplay playsinline muted></video>
+                <canvas id="cameraCanvas" class="hidden"></canvas>
+                <div class="camera-overlay">
+                    <div class="scan-guide" id="scanGuide">
+                        <div class="guide-corners">
+                            <div class="corner tl"></div>
+                            <div class="corner tr"></div>
+                            <div class="corner bl"></div>
+                            <div class="corner br"></div>
+                        </div>
+                        <div class="guide-icon" id="guideIcon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="guide-text" id="guideText" data-i18n="positionEye">Position the eye within the frame</p>
+                </div>
+                <div class="camera-controls">
+                    <button class="camera-btn secondary" id="btnFlashToggle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                    </button>
+                    <button class="camera-btn primary" id="btnCapture">
+                        <div class="capture-ring"></div>
+                        <div class="capture-inner"></div>
+                    </button>
+                    <button class="camera-btn secondary" id="btnSwitchCamera">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
+                            <path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" />
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="m18 22-3-3 3-3" />
+                            <path d="m6 2 3 3-3 3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Screen: Analyzing -->
+        <main class="screen" id="screenAnalyzing">
+            <div class="analyzing-container">
+                <div class="analyzing-visual">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring delay-1"></div>
+                    <div class="pulse-ring delay-2"></div>
+                    <div class="ai-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z" />
+                            <path d="M10 22v-6a2 2 0 0 1 4 0v6" />
+                            <path d="M5.5 11.5a7 7 0 0 0 13 0" />
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="analyzing-title" data-i18n="analyzing">Analyzing...</h2>
+                <p class="analyzing-desc" data-i18n="aiWorking">AI is processing your image</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="analysisProgress"></div>
+                </div>
+                <div class="analysis-steps">
+                    <div class="step active" id="step1">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span data-i18n="stepCapture">Image Captured</span>
+                    </div>
+                    <div class="step" id="step2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span data-i18n="stepProcess">Processing Features</span>
+                    </div>
+                    <div class="step" id="step3">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span data-i18n="stepAnalyze">Running AI Model</span>
+                    </div>
+                    <div class="step" id="step4">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span data-i18n="stepResults">Generating Results</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Screen: Results -->
+        <main class="screen" id="screenResults">
+            <div class="screen-content results-content">
+                <div class="result-status" id="resultStatus">
+                    <div class="status-icon" id="statusIcon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <h1 class="status-title" id="statusTitle">Healthy</h1>
+                    <p class="status-subtitle" id="statusSubtitle">No signs of anemia detected</p>
+                </div>
+                <div class="metrics-card">
+                    <h3 class="metrics-title" data-i18n="detailedAnalysis">Detailed Analysis</h3>
+                    <div class="metric-row">
+                        <div class="metric-label"><span data-i18n="hemoglobinEst">Hemoglobin (Est.)</span></div>
+                        <div class="metric-value">
+                            <span id="hemoglobinValue">12.8</span>
+                            <span class="metric-unit">g/dL</span>
+                        </div>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="bar-track">
+                            <div class="bar-fill" id="hemoglobinBar" style="width: 85%"></div>
+                        </div>
+                        <div class="bar-labels"><span>Low</span><span>Normal</span><span>High</span></div>
+                    </div>
+                    <div class="metric-row">
+                        <div class="metric-label"><span data-i18n="confidence">Confidence Score</span></div>
+                        <div class="metric-value">
+                            <span id="confidenceValue">94</span>
+                            <span class="metric-unit">%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-primary" id="btnViewRecommendations">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        <span data-i18n="viewRecommendations">View Recommendations</span>
+                    </button>
+                    <button class="btn btn-secondary" id="btnNewScan">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                            <circle cx="12" cy="13" r="3" />
+                        </svg>
+                        <span data-i18n="newScan">New Scan</span>
+                    </button>
+                </div>
+                <div class="patient-card" id="patientCard">
+                    <div class="patient-header">
+                        <span class="patient-id" id="patientId">Patient #1247</span>
+                        <span class="patient-time" id="scanTime">Just now</span>
+                    </div>
+                    <div class="patient-footer">
+                        <button class="icon-btn" aria-label="Save">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                <polyline points="17 21 17 13 7 13 7 21" />
+                                <polyline points="7 3 7 8 15 8" />
+                            </svg>
+                        </button>
+                        <button class="icon-btn" aria-label="Share">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="18" cy="5" r="3" />
+                                <circle cx="6" cy="12" r="3" />
+                                <circle cx="18" cy="19" r="3" />
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Screen: Recommendations -->
+        <main class="screen" id="screenRecommendations">
+            <div class="screen-content">
+                <section class="reco-header">
+                    <div class="reco-badge" id="recoBadge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <h1 class="reco-title" data-i18n="healthGuidance">Health Guidance</h1>
+                    <p class="reco-subtitle" data-i18n="whoAligned">WHO-aligned recommendations</p>
+                </section>
+                <section class="reco-list">
+                    <div class="reco-card">
+                        <div class="reco-icon" style="background: rgba(16, 185, 129, 0.2);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981"
+                                stroke-width="2">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                                <line x1="6" y1="1" x2="6" y2="4" />
+                                <line x1="10" y1="1" x2="10" y2="4" />
+                                <line x1="14" y1="1" x2="14" y2="4" />
+                            </svg>
+                        </div>
+                        <div class="reco-content">
+                            <h3 data-i18n="dietTitle">Iron-Rich Diet</h3>
+                            <p data-i18n="dietDesc">Include green leafy vegetables, lentils, and iron-fortified foods
+                                daily</p>
+                        </div>
+                    </div>
+                    <div class="reco-card">
+                        <div class="reco-icon" style="background: rgba(59, 130, 246, 0.2);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <div class="reco-content">
+                            <h3 data-i18n="followupTitle">Follow-up Schedule</h3>
+                            <p data-i18n="followupDesc">Schedule next screening in 2 weeks for monitoring</p>
+                        </div>
+                    </div>
+                    <div class="reco-card">
+                        <div class="reco-icon" style="background: rgba(139, 92, 246, 0.2);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6"
+                                stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                                <polyline points="9 22 9 12 15 12 15 22" />
+                            </svg>
+                        </div>
+                        <div class="reco-content">
+                            <h3 data-i18n="facilityTitle">Nearest Health Center</h3>
+                            <p data-i18n="facilityDesc">PHC Rampur - 3.2 km away</p>
+                        </div>
+                    </div>
+                    <div class="reco-card">
+                        <div class="reco-icon" style="background: rgba(245, 158, 11, 0.2);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B"
+                                stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                            </svg>
+                        </div>
+                        <div class="reco-content">
+                            <h3 data-i18n="educationTitle">Learn More</h3>
+                            <p data-i18n="educationDesc">Understanding anemia: causes, symptoms, and prevention</p>
+                        </div>
+                    </div>
+                </section>
+                <button class="btn btn-primary btn-full" id="btnBackHome">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    <span data-i18n="backHome">Back to Home</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Screen: Gamification -->
+        <main class="screen" id="screenGamification">
+            <div class="screen-content">
+                <section class="points-header">
+                    <div class="points-visual">
+                        <div class="points-glow"></div>
+                        <div class="points-circle">
+                            <span class="points-value" id="totalPoints">2,450</span>
+                            <span class="points-label" data-i18n="points">Points</span>
+                        </div>
+                    </div>
+                    <div class="level-info">
+                        <span class="level-badge" data-i18n="level">Level 5</span>
+                        <span class="level-title" data-i18n="healthChampion">Health Champion</span>
+                    </div>
+                </section>
+                <section class="section">
+                    <h2 class="section-title" data-i18n="badges">Badges Earned</h2>
+                    <div class="badges-grid">
+                        <div class="badge-item earned">
+                            <div class="badge-icon">🏅</div><span class="badge-name" data-i18n="firstScan">First
+                                Scan</span>
+                        </div>
+                        <div class="badge-item earned">
+                            <div class="badge-icon">⭐</div><span class="badge-name" data-i18n="weekStreak">Week
+                                Streak</span>
+                        </div>
+                        <div class="badge-item earned">
+                            <div class="badge-icon">💪</div><span class="badge-name" data-i18n="100Scans">100
+                                Scans</span>
+                        </div>
+                        <div class="badge-item locked">
+                            <div class="badge-icon">🏆</div><span class="badge-name" data-i18n="topPerformer">Top
+                                Performer</span>
+                        </div>
+                    </div>
+                </section>
+                <section class="section">
+                    <h2 class="section-title" data-i18n="weeklyLeaderboard">Weekly Leaderboard</h2>
+                    <div class="leaderboard">
+                        <div class="leader-item rank-1">
+                            <span class="leader-rank">1</span>
+                            <div class="leader-avatar">SK</div>
+                            <div class="leader-info"><span class="leader-name">Sunita Kumari</span><span
+                                    class="leader-location">Block Patna</span></div>
+                            <span class="leader-points">3,280</span>
+                        </div>
+                        <div class="leader-item rank-2">
+                            <span class="leader-rank">2</span>
+                            <div class="leader-avatar">RD</div>
+                            <div class="leader-info"><span class="leader-name">Rekha Devi</span><span
+                                    class="leader-location">Block Gaya</span></div>
+                            <span class="leader-points">2,950</span>
+                        </div>
+                        <div class="leader-item current">
+                            <span class="leader-rank">3</span>
+                            <div class="leader-avatar you">You</div>
+                            <div class="leader-info"><span class="leader-name">ASHA Worker</span><span
+                                    class="leader-location">Block Nalanda</span></div>
+                            <span class="leader-points">2,450</span>
+                        </div>
+                        <div class="leader-item">
+                            <span class="leader-rank">4</span>
+                            <div class="leader-avatar">PM</div>
+                            <div class="leader-info"><span class="leader-name">Priya Mishra</span><span
+                                    class="leader-location">Block Vaishali</span></div>
+                            <span class="leader-points">2,180</span>
+                        </div>
+                    </div>
+                </section>
+                <section class="section">
+                    <h2 class="section-title" data-i18n="yourImpact">Your Impact</h2>
+                    <div class="impact-grid">
+                        <div class="impact-card"><span class="impact-value">847</span><span class="impact-label"
+                                data-i18n="livesScreened">Lives Screened</span></div>
+                        <div class="impact-card"><span class="impact-value">23</span><span class="impact-label"
+                                data-i18n="earlyDetections">Early Detections</span></div>
+                        <div class="impact-card"><span class="impact-value">15</span><span class="impact-label"
+                                data-i18n="referralsMade">Referrals Made</span></div>
+                    </div>
+                </section>
+            </div>
+            <nav class="bottom-nav">
+                <button class="nav-item" data-screen="home">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    <span data-i18n="home">Home</span>
+                </button>
+                <button class="nav-item" data-screen="camera">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                        <circle cx="12" cy="13" r="3" />
+                    </svg>
+                    <span data-i18n="scan">Scan</span>
+                </button>
+                <button class="nav-item active" data-screen="gamification">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                        <path d="M4 22h16" />
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                    </svg>
+                    <span data-i18n="rewards">Rewards</span>
+                </button>
+            </nav>
+        </main>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(() => console.log('NIRAMAYA: Service Worker registered'))
+                .catch((err) => console.log('SW registration failed:', err));
+        }
+    </script>
+</body>
+
+</html>
